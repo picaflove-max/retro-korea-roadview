@@ -1,52 +1,46 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <style>
-        html, body { margin: 0; padding: 0; background: #000; }
-        #roadview { width: 1080px; height: 1920px; }
-        .roadview_info { display: none !important; }
-      </style>
-  </head>
-  <body>
-    <div id="roadview"></div>div>
-    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=dc4ddc9498eebb1c02bb92daac3e0694&autoload=false"></script>
-    <script>
-      kakao.maps.load(function() {
-          var container = document.getElementById('roadview');
-          var roadview = new kakao.maps.Roadview(container);
-          var roadviewClient = new kakao.maps.RoadviewClient();
-          var position = new kakao.maps.LatLng(36.6358512548562, 127.48901399655);
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  #roadview { width: 1080px; height: 1920px; }
+  .roadview_info { display: none !important; }
+</style>
+</head>
+<body>
+<div id="roadview"></div>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=dc4ddc9498eebb1c02bb92daac3e0694&autoload=false"></script>
+<script>
+kakao.maps.load(function() {
+  var container = document.getElementById('roadview');
+  var roadview = new kakao.maps.Roadview(container);
+  var roadviewClient = new kakao.maps.RoadviewClient();
+  var position = new kakao.maps.LatLng(36.6358512548562, 127.48901399655);
 
-          var pan = 0;
-          var tilt = 0;
-          var zoom = 0;
+  var pan = 0;
+  var tilt = 0;
+  var zoom = 0;
 
-          function rotateLoop() {
-                pan = (pan + 0.15) % 360;
-                roadview.setViewpoint({ pan: pan, tilt: tilt, zoom: zoom });
-                requestAnimationFrame(rotateLoop);
-          }
+  function rotateLoop() {
+    pan = (pan + 0.15) % 360;
+    roadview.setViewpoint({ pan: pan, tilt: tilt, zoom: zoom });
+    requestAnimationFrame(rotateLoop);
+  }
 
-          roadviewClient.getNearestPanoId(position, 50, function(panoId) {
-                if (panoId === null) {
-                        document.title = 'NO_PANO';
-                        return;
-                }
-                roadview.setPanoId(panoId, position);
-                document.title = 'PANO_LOADED_' + panoId;
-                kakao.maps.event.addListener(roadview, 'init', function() {
-                        document.title = 'ROADVIEW_READY';
-                        rotateLoop();
-                });
-          });
-      });
-    </script>
-  </body>
-</html>
-
-    </script>
-  </body>
-    </style>
-  </head>
+  roadviewClient.getNearestPanoId(position, 50, function(panoId) {
+    if (panoId === null) {
+      document.title = 'NO_PANO';
+      return;
+    }
+    roadview.setPanoId(panoId, position);
+    document.title = 'PANO_LOADED_' + panoId;
+    kakao.maps.event.addListener(roadview, 'init', function() {
+      document.title = 'ROADVIEW_READY';
+      rotateLoop();
+    });
+  });
+});
+</script>
+</body>
 </html>
